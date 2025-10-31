@@ -338,6 +338,10 @@ $modal-label-width: 150px;
             background: $light-color;
         }
 
+        &.trumbowyg-dropdown-active {
+            background: $light-color;
+        }
+
         svg {
             float: left;
             margin-right: 14px;
@@ -805,6 +809,10 @@ body.trumbowyg-body-fullscreen {
 
             &:hover,
             &:focus {
+                background: $dark-color;
+            }
+
+            &.trumbowyg-dropdown-active {
                 background: $dark-color;
             }
         }

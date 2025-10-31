@@ -68,7 +68,14 @@
                     trumbowyg.addBtnDef('translate', {
                         dropdown: translationSelector(trumbowyg),
                         hasIcon: false,
-                        text: trumbowyg.lang.translate
+                        text: trumbowyg.lang.translate,
+                        class: 'trumbowyg-translate-button',
+                        fn: function () {
+                            // Update active state when dropdown is opened
+                            setTimeout(function() {
+                                updateActiveTranslation(trumbowyg);
+                            }, 0);
+                        }
                     });
 
                     // Initialize hidden inputs for form submission
@@ -133,11 +140,15 @@
                     // Update the hidden input for the new language
                     updateHiddenInput(trumbowyg, index);
 
+                    // Update active state in dropdown
+                    updateActiveTranslation(trumbowyg);
+
                     // Trigger a custom event for language change
                     trumbowyg.$c.trigger('tbw-translate-change', [translation.code, translation.name]);
                 },
                 hasIcon: false,
-                title: translation.name + (translation.code ? ' (' + translation.code + ')' : '')
+                title: translation.name + (translation.code ? ' (' + translation.code + ')' : ''),
+                class: 'trumbowyg-translate-option'
             });
             translations.push('translate_' + index);
         });
@@ -147,6 +158,13 @@
             setTimeout(function() {
                 trumbowyg.html(available[selectedIndex].html);
                 trumbowyg.o.plugins.currentTranslation = selectedIndex;
+                updateActiveTranslation(trumbowyg);
+            }, 0);
+        } else if (selectedIndex >= 0) {
+            // Set the current translation even if editor has content
+            trumbowyg.o.plugins.currentTranslation = selectedIndex;
+            setTimeout(function() {
+                updateActiveTranslation(trumbowyg);
             }, 0);
         }
 
@@ -156,17 +174,19 @@
     // Initialize hidden inputs for each translation
     function initializeHiddenInputs(trumbowyg) {
         var available = trumbowyg.o.plugins.translations;
-        var baseName = trumbowyg.$ta.attr('name') || 'content';
+        var baseName = trumbowyg.$ta.attr('name');
+
+        // If no name attribute, try to get from ID or use 'content' as last resort
+        if (!baseName) {
+            baseName = trumbowyg.$ta.attr('id') || 'content';
+        }
 
         // Store reference to hidden inputs container
         trumbowyg.$hiddenInputs = $('<div class="trumbowyg-translate-inputs"></div>');
 
-        // Get the input name format from options, default to 'content[code]'
-        var nameFormat = trumbowyg.o.plugins.translationNameFormat || baseName + '[{code}]';
-
-        // Create hidden input for each translation
+        // Create hidden input for each translation with format: baseName[lang_code]
         $.each(available, function (index, translation) {
-            var inputName = nameFormat.replace('{code}', translation.code);
+            var inputName = baseName + '[' + translation.code + ']';
             var $input = $('<textarea>', {
                 name: inputName,
                 'data-translation-code': translation.code,
@@ -179,9 +199,6 @@
 
         // Insert hidden inputs after the original textarea
         trumbowyg.$ta.after(trumbowyg.$hiddenInputs);
-
-        // Store the name format for later use
-        trumbowyg.translationNameFormat = nameFormat;
     }
 
     // Update the hidden input for a specific translation
@@ -203,5 +220,19 @@
                               '';
             $input.val(htmlContent);
         }
+    }
+
+    // Update the active state styling for the current translation
+    function updateActiveTranslation(trumbowyg) {
+        var currentIndex = trumbowyg.o.plugins.currentTranslation;
+        if (currentIndex === undefined) {
+            currentIndex = 0;
+        }
+
+        // Remove active class from all translation options
+        trumbowyg.$box.find('.trumbowyg-dropdown button[class*="trumbowyg-translate_"]').removeClass('trumbowyg-dropdown-active');
+
+        // Add active class to current translation
+        trumbowyg.$box.find('.trumbowyg-dropdown .trumbowyg-translate_' + currentIndex + '-dropdown-button').addClass('trumbowyg-dropdown-active');
     }
 })(jQuery);

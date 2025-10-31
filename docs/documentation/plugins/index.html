@@ -1723,7 +1723,7 @@ $('#my-editor').trumbowyg({
 
             <h4 id="plugin-translate--how-to-use-it">How to use it?</h4>
             <pre><code class="html">
-&lt;!-- Import Trumbowyg plugins... --&gt;
+&lt;!-- Import Trumbowyg translate JS at the end of &lt;body&gt;... --&gt;
 &lt;script src="trumbowyg/dist/plugins/translate/trumbowyg.translate.min.js"&gt;&lt;/script&gt;
             </code></pre>
             <p>
@@ -1764,13 +1764,6 @@ $('#my-editor').trumbowyg({
                         <li><strong><code>selected</code></strong> <code class="type">boolean</code> <em>(optional)</em> - Mark this translation as default</li>
                     </ul>
                     <strong>Default</strong>: <code>[]</code>
-                </dd>
-                <dt><strong><code>translationNameFormat</code></strong> <code class="type">string</code></dt>
-                <dd>
-                    Custom format for hidden input field names. Use <code>{code}</code> as placeholder for the language code.<br>
-                    Example: <code>'article_content[{code}]'</code> will create fields like <code>article_content[en-US]</code>, <code>article_content[es]</code>, etc.
-                    <br>
-                    <strong>Default</strong>: <code>'content[{code}]'</code> (where "content" is taken from the textarea's name attribute)
                 </dd>
             </dl>
 
