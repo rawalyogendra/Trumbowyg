@@ -547,3 +547,32 @@ dl {
         }
     }
 }
+
+// Translation plugin demo styles
+.current-lang-info {
+    background: #fff3e0;
+    border-left: 4px solid variables.$primary-color;
+    padding: 15px;
+    margin: 20px 0;
+    border-radius: variables.$radius;
+
+    strong {
+        color: variables.$primary-color-dark;
+    }
+}
+
+.form-data-output {
+    margin-top: 20px;
+    padding: 15px;
+    background: variables.$grey;
+    border-radius: variables.$radius;
+    display: none;
+
+    &.show {
+        display: block;
+    }
+}
+
+button.button.button-demo {
+    background-color: transparent;
+}

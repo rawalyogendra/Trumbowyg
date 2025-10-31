@@ -66,6 +66,7 @@
                         <li><a href="#plugin-table">Table</a></li>
                         <li><a href="#plugin-template">Template</a></li>
                         <li><a href="#plugin-tenor">Tenor</a></li>
+                        <li><a href="#plugin-translate">Translate</a></li>
                         <li><a href="#plugin-upload">Upload</a></li>
                     </ul>
                 </li>
@@ -1695,6 +1696,118 @@ $('#my-editor').trumbowyg({
             noResultGifUrl: 'https://media1.tenor.com/m/KOZLvzU0o4kAAAAC/no-results.gif'
         }
     }
+});
+            </code></pre>
+        </div>
+
+        <div class="feature">
+            <h3 id="plugin-translate">Translate</h3>
+
+            <p>
+                Manage multiple language versions of your content with a translation switcher dropdown.
+            </p>
+
+            <p>
+                <a href="../../demos/#plugins-translate" class="button button-demo">Try translate live demo!</a>
+                <a href="https://github.com/Alex-D/Trumbowyg/tree/develop/plugins/translate/trumbowyg.translate.js" class="button button-demo">
+                    View translate plugin code on GitHub
+                </a>
+            </p>
+
+            <ul>
+                <li><a href="#plugin-translate--how-to-use-it">How to use it?</a></li>
+                <li><a href="#plugin-translate--options">Options</a></li>
+                <li><a href="#plugin-translate--form-submission">Form Submission</a></li>
+                <li><a href="#plugin-translate--events">Events</a></li>
+            </ul>
+
+            <h4 id="plugin-translate--how-to-use-it">How to use it?</h4>
+            <pre><code class="html">
+&lt;!-- Import Trumbowyg plugins... --&gt;
+&lt;script src="trumbowyg/dist/plugins/translate/trumbowyg.translate.min.js"&gt;&lt;/script&gt;
+            </code></pre>
+            <p>
+                Then you can use the new button definition <code>translate</code> and configure your translations.
+            </p>
+            <pre><code class="javascript">
+$('#my-editor').trumbowyg({
+    btns: [
+        ['translate']
+    ],
+    plugins: {
+        translations: [
+            {
+                name: 'US English',
+                code: 'en-US',
+                html: '&lt;p&gt;Hello World&lt;/p&gt;'
+            },
+            {
+                name: 'Spanish',
+                code: 'es',
+                html: '&lt;p&gt;Hola Mundo&lt;/p&gt;',
+                selected: true
+            }
+        ]
+    }
+});
+            </code></pre>
+
+            <h4 id="plugin-translate--options">Options</h4>
+            <dl>
+                <dt><strong><code>translations</code></strong> <code class="type">array&lt;object&gt;</code></dt>
+                <dd>
+                    Array of translation objects. Each translation must have the following properties:
+                    <ul>
+                        <li><strong><code>name</code></strong> <code class="type">string</code> - Display name for the language (e.g., "US English", "Spanish")</li>
+                        <li><strong><code>code</code></strong> <code class="type">string</code> - Language code (e.g., "en-US", "es", "fr")</li>
+                        <li><strong><code>html</code></strong> <code class="type">string</code> - HTML content for this language version</li>
+                        <li><strong><code>selected</code></strong> <code class="type">boolean</code> <em>(optional)</em> - Mark this translation as default</li>
+                    </ul>
+                    <strong>Default</strong>: <code>[]</code>
+                </dd>
+                <dt><strong><code>translationNameFormat</code></strong> <code class="type">string</code></dt>
+                <dd>
+                    Custom format for hidden input field names. Use <code>{code}</code> as placeholder for the language code.<br>
+                    Example: <code>'article_content[{code}]'</code> will create fields like <code>article_content[en-US]</code>, <code>article_content[es]</code>, etc.
+                    <br>
+                    <strong>Default</strong>: <code>'content[{code}]'</code> (where "content" is taken from the textarea's name attribute)
+                </dd>
+            </dl>
+
+            <h4 id="plugin-translate--form-submission">Form Submission</h4>
+            <p>
+                The plugin automatically creates hidden textarea fields for each translation when the editor is initialized. These fields are automatically updated as you edit content and will be submitted with your form.
+            </p>
+            <pre><code>
+&lt;!-- Your form --&gt;
+&lt;form action="/save" method="POST"&gt;
+    &lt;textarea id="editor" name="content"&gt;&lt;/textarea&gt;
+&lt;/form&gt;
+
+&lt;!-- The plugin automatically creates hidden fields: --&gt;
+&lt;textarea name="content[en-US]"&gt;...&lt;/textarea&gt;
+&lt;textarea name="content[es]"&gt;...&lt;/textarea&gt;
+&lt;textarea name="content[fr]"&gt;...&lt;/textarea&gt;
+            </code></pre>
+            <p>
+                Server side receives a POST request with all translations. For example in PHP:
+            </p>
+            <pre><code>
+$translations = $_POST['content']; // Array of all language versions
+// $translations['en-US'] = '&lt;p&gt;Hello World&lt;/p&gt;'
+// $translations['es'] = '&lt;p&gt;Hola Mundo&lt;/p&gt;'
+// $translations['fr'] = '&lt;p&gt;Bonjour le monde&lt;/p&gt;'
+            </code></pre>
+
+            <h4 id="plugin-translate--events">Events</h4>
+            <p>
+                The plugin triggers the <code>tbw-translate-change</code> event when the user switches languages:
+            </p>
+            <pre><code class="javascript">
+$('#my-editor').on('tbw-translate-change', function(event, code, name) {
+    console.log('Language changed to:', name, '(' + code + ')');
+    // code: language code (e.g., 'en-US', 'es')
+    // name: language display name (e.g., 'US English', 'Spanish')
 });
             </code></pre>
         </div>

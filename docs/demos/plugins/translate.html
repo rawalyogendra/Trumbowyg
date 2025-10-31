@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Translate plugin | Trumbowyg by Alex-D</title>
+    <link href='https://fonts.googleapis.com/css?family=Open+Sans:300,400' rel='stylesheet' type='text/css'>
+    <link rel="stylesheet" href="../../css/main.css">
+</head>
+<body class="documentation-body">
+<div class="main main-demo-inner">
+    <section class="wrapper section">
+        <h2 class="section-title">Translate plugin</h2>
+
+        <div class="feature">
+            <h3>Basic usage</h3>
+            <p>
+                This plugin allows you to manage multiple language versions of your content with a translation switcher dropdown.
+            </p>
+
+            <a href="../../documentation/plugins/#plugin-translate" class="button button-demo">Read translate plugin documentation</a>
+
+            <div class="current-lang-info">
+                <strong>Current Language:</strong> <span id="langName">Spanish</span> (<span id="langCode">es</span>)
+            </div>
+
+            <form id="demoForm">
+                <div id="editor">
+                    <p>
+                        Click the "Translations" button in the toolbar to switch between different language versions.
+                    </p>
+                </div>
+            </form>
+
+            <div style="margin-top: 20px;">
+                <button type="button" class="button button-demo" onclick="showFormData()">Show All Translation Data</button>
+            </div>
+
+            <div class="form-data-output" id="formDataOutput">
+                <h4>Hidden Form Fields (will be submitted with the form):</h4>
+                <div id="formDataContent"></div>
+            </div>
+
+            <h3>The code</h3>
+            <pre><code class="js-code-to-eval javascript">
+$('#editor')
+.trumbowyg({
+    btns: [
+        ['viewHTML'],
+        ['undo', 'redo'],
+        ['formatting'],
+        ['strong', 'em', 'del'],
+        ['link'],
+        ['translate']
+    ],
+    plugins: {
+        translations: [
+            {
+                name: 'US English',
+                code: 'en-US',
+                html: '&lt;p&gt;Hello World&lt;/p&gt;&lt;p&gt;This is the English version of the content.&lt;/p&gt;'
+            },
+            {
+                name: 'Spanish',
+                code: 'es',
+                html: '&lt;p&gt;Hola Mundo&lt;/p&gt;&lt;p&gt;Esta es la versión en español del contenido.&lt;/p&gt;',
+                selected: true
+            },
+            {
+                name: 'French',
+                code: 'fr',
+                html: '&lt;p&gt;Bonjour le monde&lt;/p&gt;&lt;p&gt;Ceci est la version française du contenu.&lt;/p&gt;'
+            },
+            {
+                name: 'German',
+                code: 'de',
+                html: '&lt;p&gt;Hallo Welt&lt;/p&gt;&lt;p&gt;Dies ist die deutsche Version des Inhalts.&lt;/p&gt;'
+            },
+            {
+                name: 'Japanese',
+                code: 'ja',
+                html: '&lt;p&gt;こんにちは世界&lt;/p&gt;&lt;p&gt;これはコンテンツの日本語版です。&lt;/p&gt;'
+            },
+            {
+                name: 'Chinese (Simplified)',
+                code: 'zh-CN',
+                html: '&lt;p&gt;你好世界&lt;/p&gt;&lt;p&gt;这是内容的中文版本。&lt;/p&gt;'
+            }
+        ]
+    }
+})
+.on('tbw-translate-change', function(event, code, name) {
+    // Update the language indicator
+    $('#langName').text(name);
+    $('#langCode').text(code);
+    console.log('Language changed to:', name, '(' + code + ')');
+});
+            </code></pre>
+
+            <h3>Form submission</h3>
+            <p>
+                The plugin automatically creates hidden textarea fields for each translation. These fields are automatically updated as you edit content in the editor and will be submitted when the form is submitted.
+            </p>
+            <p>
+                Click the "Show All Translation Data" button above to see the hidden fields that will be sent to your server.
+            </p>
+        </div>
+
+        <div class="feature">
+            <h3>Translation object structure</h3>
+            <p>
+                Each translation object must contain:
+            </p>
+            <ul>
+                <li><strong>name</strong>: Display name for the language (e.g., "US English", "Spanish")</li>
+                <li><strong>code</strong>: Language code (e.g., "en-US", "es", "fr")</li>
+                <li><strong>html</strong>: HTML content for this language version</li>
+                <li><strong>selected</strong> (optional): Set to <code>true</code> to mark this as the default translation</li>
+            </ul>
+        </div>
+
+        <div class="feature">
+            <h3>Events</h3>
+            <p>
+                The plugin triggers a custom event <code>tbw-translate-change</code> when the language is changed:
+            </p>
+            <pre><code class="javascript">
+$('#editor').on('tbw-translate-change', function(event, code, name) {
+    console.log('Language changed to:', name, '(' + code + ')');
+});
+            </code></pre>
+        </div>
+
+        <div class="feature">
+            <h3>Setup</h3>
+
+            <h4>In head tag</h4>
+            <pre><code class="html loading-head">
+            </code></pre>
+            <h4>At the end of body</h4>
+            <pre><code class="html loading-body">
+&lt;!-- Import jQuery -->
+&lt;script src="//ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js">&lt;/script>
+&lt;script>window.jQuery || document.write('&lt;script src="js/vendor/jquery-3.3.1.min.js">&lt;\/script>')&lt;/script>
+            </code></pre>
+        </div>
+    </section>
+</div>
+
+
+<!-- Import jQuery -->
+<script src="//ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+<script>window.jQuery || document.write('<script src="../../js/vendor/jquery-3.3.1.min.js"><\/script>')</script>
+
+<!-- DO NOT COPY THESE LINES IN YOUR PROJECT, THEY ARE THERE JUST FOR THE EXAMPLE PAGE PURPOSE -->
+<script src="../js/loader.js"></script>
+<script>
+    loadStyle('dist/ui/trumbowyg.min.css');
+    loadScript('dist/trumbowyg.min.js', 'Import Trumbowyg');
+    loadScript('dist/plugins/translate/trumbowyg.translate.min.js', 'Import all plugins you want AFTER importing jQuery and Trumbowyg');
+</script>
+<script src="../js/runExampleCode.js"></script>
+<script src="../js/highlight.js"></script>
+<script>
+    function showFormData() {
+        var output = '';
+
+        // Get all hidden translation inputs
+        $('.trumbowyg-translate-inputs textarea').each(function() {
+            var name = $(this).attr('name');
+            var value = $(this).val();
+            var code = $(this).attr('data-translation-code');
+
+            output += '<div style="margin-bottom: 20px;">';
+            output += '<strong>' + name + '</strong> <em>(' + code + ')</em><br>';
+            output += '<pre style="background:#fff; padding:10px; border:1px solid #ddd; overflow:auto; margin-top:5px;">'
+                + $('<div>').text(value).html() + '</pre>';
+            output += '</div>';
+        });
+
+        $('#formDataContent').html(output);
+        $('#formDataOutput').addClass('show');
+    }
+</script>
+</body>
+</html>
